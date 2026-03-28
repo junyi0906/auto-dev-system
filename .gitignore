@@ -1,0 +1,130 @@
+# ============================================
+# 敏感文件 - 绝不能提交
+# ============================================
+.env
+.env.*
+!.env.example
+
+# ============================================
+# 个人信息和隐私
+# ============================================
+USER.md
+memory/
+*.md.save
+
+# ============================================
+# OpenClaw 内部文件
+# ============================================
+.agents/
+.openclaw/
+.clawhub/
+openclaw.toml
+
+# ============================================
+# 运行时状态（每次运行都会变）
+# ============================================
+.autodev/runtime/
+.autodev/snapshots/
+.autodev/specs/
+.autodev/audit_logs/
+.autodev/.auto_dev_requirement.json
+.autodev/.auto_develop_*.jsonl
+.autodev/.auto_develop_*.json
+.autodev/.auto_develop_session.json
+.autodev/.auto_develop_snapshots/
+.autodev/.auto_develop_review/
+.autodev/owner_reviews/
+*.snapshots/
+*_state.json
+*_ledger.json
+owner_review_decision.json
+*.jsonl
+
+# ============================================
+# 私有项目和 feature specs
+# ============================================
+projects/
+specs/
+
+# ============================================
+# 输出和报告
+# ============================================
+output/
+reports/
+audit_logs/
+workbench.html
+
+# ============================================
+# 第三方集成和凭证
+# ============================================
+.evomap/
+skills-lock.json
+skills/
+apps/
+evomap/
+evomap*.json
+evomap*.md
+
+# ============================================
+# 临时文件和媒体
+# ============================================
+*.log
+*.tmp
+*.temp
+avatars/
+videos/
+*.mp4
+*.stl
+*.scad
+*.png
+*.ppm
+*.stp
+
+# ============================================
+# IDE 和系统文件
+# ============================================
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+*.iml
+
+# ============================================
+# 恢复和快照文件
+# ============================================
+*recovery*
+*_snapshot*
+fault_injection_log.txt
+post_recovery_verification.txt
+recovery_audit_report.md
+audit_timeline.md
+audit_timeline_verification.txt
+evidence_collection_report.txt
+
+# ============================================
+# 其他杂项
+# ============================================
+ai_news_report.html
+ai_news_report.pdf
+jimeng-*.png
+jimeng-*.md
+character*.stl
+character*.scad
+character*.py
+preview*.py
+render*.py
+model*.stp
+create_character*.py
+HOOK.md
+auto_develop_config.json
+problem-solving.skill
+temp_unzip/
+
+# ============================================
+# Python cache
+# ============================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyc
