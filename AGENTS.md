@@ -213,7 +213,7 @@ taskpool_owner_approved → 进入执行层
 
 ## 四、完整脚本入口清单
 
-### A. 需求层脚本（v2.1 新增）
+### A. 需求层脚本（v2.1 新增，共11个）
 
 | 场景 | 命令 |
 |------|------|
@@ -224,6 +224,7 @@ taskpool_owner_approved → 进入执行层
 | 执行搜索 | `bash scripts/run_requirement_search.sh <feature_id> [search_type]` |
 | 生成需求文档 | `bash scripts/generate_requirement_spec.sh <feature_id>` |
 | 运行需求评估 | `bash scripts/run_requirement_eval_round.sh <feature_id> [round_no]` |
+| **最终验证** | `bash scripts/run_requirement_final_validation.sh <feature_id>` |
 | 提交需求文档审查 | `bash scripts/submit_requirement_spec_for_owner_review.sh <feature_id>` |
 | 冻结需求文档 | `bash scripts/freeze_requirement_spec.sh <feature_id>` |
 | 提交冻结批准 | `bash scripts/submit_frozen_requirement_for_owner_review.sh <feature_id>` |

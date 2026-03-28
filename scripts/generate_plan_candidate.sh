@@ -17,6 +17,50 @@ TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 echo "[generate_plan_candidate] 开始为 $FEATURE_ID 生成方案候选..."
 
 # === 门禁检查 ===
+
+# 【v2.1 新增】G33: frozen_requirement_valid - 最关键门禁
+# Plan Generator 只能以 frozen_requirement_spec.md 为唯一正式输入
+FROZEN_SPEC="$WORKSPACE/requirements/frozen_requirement_spec.md"
+FREEZE_STATE="$WORKSPACE/.autodev/runtime/requirement_freeze_state.json"
+OWNER_REVIEW="$WORKSPACE/.autodev/runtime/owner_requirement_review.json"
+
+echo "[generate_plan_candidate] 检查 G33 门禁: frozen_requirement_valid..."
+
+# 1. 检查 frozen_requirement_spec.md 是否存在
+if [[ ! -f "$FROZEN_SPEC" ]]; then
+    echo "[generate_plan_candidate] ERROR: G33 门禁失败 - frozen_requirement_spec.md 不存在" >&2
+    echo "[generate_plan_candidate] ERROR: Plan Generator 必须有 frozen_requirement_spec.md 才能启动" >&2
+    echo "[generate_plan_candidate] ERROR: 请先完成需求层闭环（需求文档 → 冻结 → 主人批准）" >&2
+    exit 1
+fi
+
+# 2. 检查冻结状态
+if [[ -f "$FREEZE_STATE" ]]; then
+    FREEZE_STATUS=$(python3 -c "import json; d=json.load(open('$FREEZE_STATE')); print(d.get('freeze_status','none'))" 2>/dev/null || echo "none")
+    if [[ "$FREEZE_STATUS" != "frozen" ]]; then
+        echo "[generate_plan_candidate] ERROR: G33 门禁失败 - frozen_requirement_spec.md 未冻结 (status: $FREEZE_STATUS)" >&2
+        exit 1
+    fi
+else
+    echo "[generate_plan_candidate] ERROR: G33 门禁失败 - requirement_freeze_state.json 不存在" >&2
+    exit 1
+fi
+
+# 3. 检查主人最终批准
+if [[ -f "$OWNER_REVIEW" ]]; then
+    FINAL_APPROVAL=$(python3 -c "import json; d=json.load(open('$OWNER_REVIEW')); print(d.get('freeze_review',{}).get('status','pending'))" 2>/dev/null || echo "pending")
+    if [[ "$FINAL_APPROVAL" != "approved" ]]; then
+        echo "[generate_plan_candidate] ERROR: G33 门禁失败 - 冻结需求未经主人最终批准 (status: $FINAL_APPROVAL)" >&2
+        echo "[generate_plan_candidate] ERROR: 必须运行 submit_frozen_requirement_for_owner_review.sh 并获得主人 approved" >&2
+        exit 1
+    fi
+else
+    echo "[generate_plan_candidate] ERROR: G33 门禁失败 - owner_requirement_review.json 不存在" >&2
+    exit 1
+fi
+
+echo "[generate_plan_candidate] ✅ G33 门禁通过 - frozen_requirement_spec.md 已冻结并获主人批准"
+
 # 检查 spec.md 是否存在
 if [[ ! -f "$FEATURE_DIR/spec.md" ]]; then
     echo "[generate_plan_candidate] ERROR: spec.md 不存在（门禁 G1/G2 未通过）" >&2
